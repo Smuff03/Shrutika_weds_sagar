@@ -28,7 +28,7 @@ export default function Invitation() {
     return (
         <section className="inv-page" data-testid="page-invitation">
             <div className="inv-bg" aria-hidden="true">
-                <img src="/images/photo-1.jpg" alt="" className="inv-bg-img" />
+                <img src="/images/photo-1.jpeg" alt="" className="inv-bg-img" />
             </div>
             <div className="inv-veil" aria-hidden="true" />
             <motion.div {...reveal} className="inv-content">

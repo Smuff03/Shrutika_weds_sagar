@@ -3,14 +3,17 @@ import { useMemo } from "react";
 export default function Petals({ count = 10 }) {
     const petals = useMemo(
         () =>
-            Array.from({ length: count }, (_, i) => ({
-                id: i,
-                left: Math.random() * 100,
-                delay: Math.random() * 9,
-                duration: 9 + Math.random() * 8,
-                size: 13 + Math.random() * 15,
-                drift: Math.random() * 70 - 35,
-            })),
+            Array.from({ length: count }, (_, i) => {
+                const duration = 9 + Math.random() * 7;
+                return {
+                    id: i,
+                    left: Math.random() * 96,
+                    delay: -(Math.random() * duration),
+                    duration,
+                    size: 16 + Math.random() * 14,
+                    drift: Math.random() * 70 - 35,
+                };
+            }),
         [count]
     );
     return (
@@ -20,10 +23,12 @@ export default function Petals({ count = 10 }) {
                     key={p.id}
                     src="/images/petal.png"
                     alt=""
+                    draggable={false}
                     className="petal"
                     style={{
                         left: `${p.left}%`,
                         width: p.size,
+                        height: "auto",
                         animationDuration: `${p.duration}s`,
                         animationDelay: `${p.delay}s`,
                         "--drift": `${p.drift}px`,
