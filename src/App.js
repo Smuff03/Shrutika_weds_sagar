@@ -37,10 +37,18 @@ export default function App() {
     const [opened, setOpened] = useState(false);
     const audioRef = useRef(null);
 
+    const startMusic = () => {
+        const a = audioRef.current;
+        if (!a) return;
+        a.muted = false;
+        if (a.paused) {
+            a.play().catch(() => { });
+        }
+    };
+
     const handleOpen = () => {
         setOpened(true);
-        const a = audioRef.current;
-        if (a) a.play().catch(() => { });
+        startMusic();
     };
 
     useEffect(() => {
@@ -67,8 +75,8 @@ export default function App() {
 
     return (
         <ErrorBoundary>
-            <audio ref={audioRef} src="/audio/romantic-piano.mp3" loop preload="auto" />
-            <AnimatePresence>{!opened && <BookCover key="cover" onOpen={handleOpen} />}</AnimatePresence>
+            <audio ref={audioRef} src="/audio/romantic-piano.mp3" loop preload="auto" playsInline />
+            <AnimatePresence>{!opened && <BookCover key="cover" onOpen={handleOpen} onStartMusic={startMusic} />}</AnimatePresence>
             {opened && (
                 <main className="app-main" data-testid="app-main">
                     <Invitation />

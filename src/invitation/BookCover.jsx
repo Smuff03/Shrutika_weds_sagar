@@ -3,10 +3,11 @@ import { motion } from "framer-motion";
 import { Pointer } from "lucide-react";
 import Petals from "./Petals";
 
-export default function BookCover({ onOpen }) {
+export default function BookCover({ onOpen, onStartMusic }) {
     const [opening, setOpening] = useState(false);
     const handle = () => {
         if (opening) return;
+        onStartMusic?.();
         setOpening(true);
         setTimeout(onOpen, 1500);
     };
