@@ -83,7 +83,7 @@ export const PHOTOS = [
     { src: "/images/photo-6.jpeg", caption: "Hand in hand, heart to heart" },
     { src: "/images/photo-12.jpeg", caption: "You are my today & all of my tomorrows" },
     { src: "/images/photo-8.jpeg", caption: "Written in the stars" },
-    { src: "/images/photo-9.jpeg", caption: "And so, the adventure begins" },
+    { src: "/images/photo-13.jpeg", caption: "And so, the adventure begins" },
 ];
 
 export const reveal = {
