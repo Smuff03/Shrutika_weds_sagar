@@ -20,6 +20,10 @@ html {
     scroll-behavior: smooth;
 }
 
+html.lenis {
+    scroll-behavior: auto;
+}
+
 body {
     margin: 0;
     background: var(--ivory);
@@ -453,10 +457,12 @@ button {
     position: relative;
     min-height: 100svh;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 20px;
     overflow: hidden;
-    padding: 56px 22px;
+    padding: 48px 22px 68px;
 }
 
 .inv-bg {
@@ -591,6 +597,37 @@ button {
     font-weight: 600;
     color: var(--golddeep);
     margin: 0;
+}
+
+.inv-scroll-hint {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(185, 138, 47, 0.45);
+    background: rgba(255, 249, 241, 0.85);
+    color: var(--wine);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 8px 20px -10px rgba(110, 31, 47, 0.35);
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.inv-scroll-hint:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 249, 241, 0.96);
+}
+
+.inv-scroll-chevron {
+    display: inline-flex;
+    color: var(--golddeep);
 }
 
 /* ============ page 3 · save the date ============ */

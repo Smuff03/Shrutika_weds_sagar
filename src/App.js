@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, Component } from "react";
 import { AnimatePresence } from "framer-motion";
 import Lenis from "lenis";
+import "lenis/dist/lenis.css";
 import "./App.css";
 import { Toaster } from "sonner";
 import BookCover from "@/invitation/BookCover";

@@ -15,6 +15,7 @@ export default function BookCover({ onOpen, onStartMusic }) {
         <motion.div
             className="book-scene"
             data-testid="book-cover"
+            style={opening ? { pointerEvents: "none" } : undefined}
             exit={{ opacity: 0, scale: 1.08 }}
             transition={{ duration: 0.9, ease: "easeInOut" }}
         >

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { ChevronDown } from "lucide-react";
 import { COUPLE, WEDDING, reveal } from "./data";
 
 function useTypewriter(text, delay, speed = 65) {
@@ -25,6 +26,10 @@ function useTypewriter(text, delay, speed = 65) {
 export default function Invitation() {
     const bride = useTypewriter(COUPLE.bride.name, 700, 60);
     const groom = useTypewriter(COUPLE.groom.name, 2400, 60);
+    const scrollToNext = () => {
+        const next = document.querySelector('[data-testid="page-save-the-date"]');
+        if (next) next.scrollIntoView({ behavior: "smooth" });
+    };
     return (
         <section className="inv-page" data-testid="page-invitation">
             <div className="inv-bg" aria-hidden="true">
@@ -62,6 +67,26 @@ export default function Invitation() {
                 </p>
                 <p className="inv-date">{WEDDING.dateLabel}</p>
             </motion.div>
+            <motion.button
+                type="button"
+                className="inv-scroll-hint"
+                data-testid="scroll-hint"
+                aria-label="Scroll down to view invitation details"
+                onClick={scrollToNext}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1.6, duration: 0.7 }}
+            >
+                <span>Scroll to Explore</span>
+                <motion.span
+                    className="inv-scroll-chevron"
+                    animate={{ y: [0, 5, 0] }}
+                    transition={{ repeat: Infinity, duration: 1.4, ease: "easeInOut" }}
+                    aria-hidden="true"
+                >
+                    <ChevronDown size={16} />
+                </motion.span>
+            </motion.button>
         </section>
     );
 }
